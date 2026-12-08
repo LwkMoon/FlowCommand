@@ -40,7 +40,7 @@ jobs:
           }
           if ($failed) { throw "Vulnerable NuGet packages found. See the log above." }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results
@@ -74,7 +74,7 @@ jobs:
           if (Select-String -Path artifacts/unpacked/AppxManifest.xml -Pattern '\{\{') { throw "Unfilled token left in AppxManifest.xml" }
           Write-Host "Package layout verified: $($msix.Name)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flowcommand-msix-dev
           path: |
